@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0c0c0c;
+      --fg: #f0ece2;
+      --muted: #a89f91;
+      --accent: #e8c547;
+      --accent-glow: rgba(232, 197, 71, 0.12);
+      --card: rgba(240, 236, 226, 0.04);
+      --border: rgba(240, 236, 226, 0.1);
+    }
+
+    body {
+      font-family: 'Noto Serif SC', 'Georgia', 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* gradient orbs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(232, 197, 71, 0.1), transparent 70%);
+      top: -150px; right: -100px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(232, 197, 71, 0.06), transparent 70%);
+      bottom: -100px; left: -80px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 640px;
+      width: 100%;
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* avatar */
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #c9a227);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 700; color: #fff;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 0 40px var(--accent-glow);
+      letter-spacing: -1px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .bio {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* divider */
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--accent);
+      border: none;
+      margin-bottom: 2rem;
+      opacity: 0.5;
+    }
+
+    /* social links */
+    .links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      background: var(--card);
+    }
+
+    .links a:hover {
+      color: var(--fg);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .links a svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5rem; }
+      .tagline { font-size: 0.95rem; }
+      .bio { font-size: 0.9rem; }
+      .avatar { width: 72px; height: 72px; font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <div class="container">
+    <div class="avatar">Z</div>
+
+    <h1>Zhang San</h1>
+    <p class="tagline">Full-Stack Developer &amp; Designer</p>
+
+    <p class="bio">
+      你好，欢迎来到我的个人主页。我热衷于用代码与设计创造有价值的产品，<br>
+      相信好的技术应该让人感到简洁而愉悦。<br><br>
+      目前专注于 Web 开发与用户体验设计，擅长将复杂的想法转化为优雅的解决方案。<br>
+      工作之余，我喜欢阅读、摄影和探索新技术。
+    </p>
+
+    <hr class="divider">
+
+    <div class="links">
+      <!-- GitHub -->
+      <a href="#" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <!-- Twitter / X -->
+      <a href="#" aria-label="Twitter">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Twitter
+      </a>
+      <!-- Email -->
+      <a href="#" aria-label="Email">
+        <svg viewBox="0 0 24 24"><path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm2 0l8 5 8-5M2 6v12h20V6"/></svg>
+        Email
+      </a>
+      <!-- Blog -->
+      <a href="#" aria-label="Blog">
+        <svg viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-2 4H7v2h10V7zm0 4H7v2h10v-2zm-4 4H7v2h6v-2z"/></svg>
+        Blog
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>&copy; 2026 Zhang San</footer>
+
+</body>
+</html>
